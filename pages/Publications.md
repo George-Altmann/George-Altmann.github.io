@@ -8,10 +8,10 @@ nav: true
 nav_order: 4
 ---
 
-{% assign publications = site.publications | sort: "date" | reverse %}
+{% assign publications = site.publications | sort: "publication_date" | reverse %}
 
 {% for item in publications %}
 
-- {{ item.authors }}. {% if item.link %}[{{ item.title }}]({{ item.link }}){% else %}{{ item.title }}{% endif %}. {% if item.venue %}{{ item.venue }}, {% endif %}*{{ item.date | date: "%B %Y" }}*.
+- {{ item.authors }}. {% if item.link %}[{{ item.title }}]({{ item.link }}){% else %}{{ item.title }}{% endif %}. {% if item.venue %}{{ item.venue }}, {% endif %}*{{ item.publication_date | date: "%B %Y" }}*.
 
 {% endfor %}
