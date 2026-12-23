@@ -4,6 +4,14 @@ permalink: /Publications/
 title: Publications
 seo_title: Publications of George Altmann in topology and knot theory
 description: 
-nav: false
+nav: true
 nav_order: 4
 ---
+
+{% assign publications = site.publications | sort: "date" | reverse %}
+
+{% for item in publications %}
+
+- {{ item.authors }}. {% if item.link %}[{{ item.title }}]({{ item.link }}){% else %}{{ item.title }}{% endif %}. {% if item.venue %}{{ item.venue }}, {% endif %}*{{ item.date | date: "%B %Y" }}*.
+
+{% endfor %}

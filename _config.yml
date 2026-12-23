@@ -25,3 +25,5 @@ collections:
     output: true
   posters:
     output: true
+  publications:
+    output: true

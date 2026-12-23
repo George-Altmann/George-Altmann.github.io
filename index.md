@@ -14,6 +14,15 @@ My research is supported by the Programme Grant [Combinatorial Representation Th
 
 ---
 
+## [Publications](/Publications/)
+
+{% assign papers = site.publications | sort: "date" | reverse %}
+{% for item in papers limit: 3 %}
+- {{ item.authors }}. {% if item.link %}[{{ item.title }}]({{ item.link }}){% else %}{{ item.title }}{% endif %}. {% if item.venue %}{{ item.venue }}, {% endif %}*{{ item.date | date: "%B %Y" }}*.
+{% endfor %}
+
+---
+
 ## [Recent & Upcoming Talks](/Talks/)
 
 {% assign talks = site.talks | sort: "date" | reverse %}
