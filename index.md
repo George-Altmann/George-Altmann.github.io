@@ -16,9 +16,9 @@ My research is supported by the Programme Grant [Combinatorial Representation Th
 
 ## [Publications](/Publications/)
 
-{% assign papers = site.publications | sort: "publication_date" | reverse %}
+{% assign papers = site.publications | sort: "sort_date" | reverse %}
 {% for item in papers limit: 3 %}
-- {{ item.authors }}. {% if item.link %}[{{ item.title }}]({{ item.link }}){% else %}{{ item.title }}{% endif %}. {% if item.venue %}{{ item.venue }}, {% endif %}*{{ item.publication_date | date: "%B %Y" }}*.
+- **{% if item.publication_type == "preprint" %}Preprint{% elsif item.publication_type == "accepted" %}Accepted article{% endif %}**: {% for author in item.authors %}{% if forloop.first %}{{ author }}{% elsif forloop.last %}{% if forloop.length > 2 %}, and {% else %} and {% endif %}{{ author }}{% else %}, {{ author }}{% endif %}{% endfor %}. {% if item.link %}[{{ item.title }}]({{ item.link }}){% else %}{{ item.title }}{% endif %}. {% if item.venue %}{{ item.venue }}, {% endif %}*{{ item.year }}*.
 {% endfor %}
 
 ---
